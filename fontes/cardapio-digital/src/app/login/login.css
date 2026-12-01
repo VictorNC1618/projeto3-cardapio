@@ -1,0 +1,179 @@
+/* ==========================================
+   Login Elite Theme (Black & Gold)
+   ========================================== */
+
+/* Importing Gold variables inline to ensure they are available strictly for the login page */
+:root {
+  --login-gold: #cba864;
+  --login-gold-dark: #a2834d;
+  --login-gold-muted: rgba(203, 168, 100, 0.15);
+  --login-bg: #0a0a0a;
+  --login-surface: rgba(26, 26, 26, 0.4);
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--login-bg);
+  padding: var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient glow effects with elite gold */
+.login-page::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--login-gold-muted) 0%, transparent 60%);
+  top: -150px;
+  right: -150px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.login-page::after {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--login-gold-muted) 0%, transparent 60%);
+  bottom: -100px;
+  left: -100px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--login-surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(203, 168, 100, 0.15);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10);
+  animation: slideUp var(--transition-slow);
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.login-logo-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--login-gold) 0%, var(--login-gold-dark) 100%);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-5);
+  font-size: 1.75rem;
+  color: #000;
+  box-shadow: 0 4px 20px rgba(203, 168, 100, 0.25);
+}
+
+.login-title {
+  font-family: serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.login-form .form-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--font-size-sm);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.login-form .form-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.login-form .form-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.login-form .form-input:focus {
+  outline: none;
+  border-color: var(--login-gold);
+  box-shadow: 0 0 0 3px rgba(203, 168, 100, 0.15);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.login-btn {
+  background: var(--login-gold);
+  color: #000;
+  width: 100%;
+  padding: var(--space-3) var(--space-6);
+  margin-top: var(--space-4);
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.login-btn:hover:not(:disabled) {
+  background: var(--login-gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(203, 168, 100, 0.3);
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-lg);
+  color: #FCA5A5;
+  font-size: var(--font-size-sm);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

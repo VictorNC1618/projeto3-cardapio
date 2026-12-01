@@ -1,0 +1,150 @@
+/* ==========================================
+   Businesses Pages Overrides (Admin)
+   ========================================== */
+
+.businesses-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.businesses-header h1 {
+  font-family: serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--admin-text-primary);
+}
+
+.businesses-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.businesses-search {
+  flex: 1;
+  max-width: 400px;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+
+.businesses-search svg {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--admin-text-muted);
+  font-size: 1.25rem;
+}
+
+.businesses-search input {
+  width: 100%;
+  padding-left: var(--space-12);
+  border-radius: 8px;
+  background: var(--admin-bg-elevated);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-text-primary);
+  font-family: var(--font-family);
+  height: 48px;
+  transition: all 0.3s ease;
+}
+
+.businesses-search input:hover {
+  border-color: var(--admin-gold);
+}
+
+.businesses-search input:focus {
+  border-color: var(--admin-gold);
+  box-shadow: 0 0 0 3px var(--admin-gold-muted);
+}
+
+/* Row display */
+.business-row-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.business-row-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--admin-gold-muted);
+  border: 1px solid var(--admin-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--admin-gold);
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.business-row-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.business-row-info {
+  min-width: 0;
+}
+
+.business-row-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--admin-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.25rem;
+}
+
+.business-row-slug {
+  font-size: 0.8rem;
+  color: var(--admin-text-muted);
+}
+
+/* Actions Menu */
+.business-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.business-actions .btn-ghost {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--admin-text-secondary);
+}
+
+.business-actions .btn-ghost:hover {
+  background: var(--admin-bg-secondary);
+  border-color: var(--admin-border);
+  color: var(--admin-gold);
+}
+
+/* Modals layout overrides */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.modal-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .modal-form-row {
+    grid-template-columns: 1fr;
+  }
+}
